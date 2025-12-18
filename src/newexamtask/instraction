@@ -1,0 +1,95 @@
+!!!IMPORTANT RULES!!!
+You must use OOP
+You must use composition (HAS-A relationship)
+You must use ArrayList
+No GUI, no files, no database
+All input must come from the console
+
+
+You will build a Student Exam Management System.
+
+Each Student:
+has an ID and name
+has multiple exams (composition)
+
+Each Exam:
+belongs to exactly one student
+has a subject name and score
+
+The program must allow the user to:
+
+add students
+add exams to students
+calculate averages
+determine pass/fail status
+find the best student
+
+
+Required Classes
+You must create exactly these classes:
+    Exam
+    Student
+    StudentService
+    Main
+
+Exam Class:
+    subject
+    score
+
+    Methods:
+    boolean isPassed():
+        returns true if score ≥ 50
+        otherwise returns false
+
+Student Class:
+    id
+    name
+    exams
+
+    Methods:
+        void addExam(Exam exam)
+            Adds a new exam to the student
+            One student can have multiple exams
+        double calculateAverageScore()
+            Calculates the average score of all exams
+            If the student has no exams, return 0
+        boolean hasPassedAllExams()
+            Returns true if all exams are passed
+            If student has no exams → return false
+        boolean isPassed()
+            A student passes if:
+            Average score ≥ 60
+            AND all exams are passed
+            Students with no exams → FAIL
+        toString()
+            Must print:
+            Student ID
+            Name
+            Exams
+            Average score
+            PASS / FAIL status
+
+StudentService Class:
+    ArrayList<Student> students
+
+    Methods:
+        void addStudent(Student student)
+            Adds a student to the system
+        Student findStudentById(int id)
+            Returns the student with matching ID
+            If not found, return null
+        Student findTopStudent()
+            Finds student with highest average score
+            If no valid student exists → return null
+        void printStudentsWithStatus()
+            prints:
+            Ali - PASS
+            Aysel - FAIL
+
+Main class:
+    1. Add student
+    2. Add exam to student
+    3. Show all students
+    4. Show pass/fail status
+    5. Show top student
+    0. Exit
